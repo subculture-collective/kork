@@ -66,6 +66,7 @@ var (
 	fediHandle    = regexp.MustCompile(`^@?([A-Za-z0-9_.-]{1,64})@([A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+)$`)
 	cashtag       = regexp.MustCompile(`^[A-Za-z][A-Za-z0-9_-]{0,20}$`)
 	cryptoAddr    = regexp.MustCompile(`^[A-Za-z0-9:]{20,120}$`)
+	nanoAddr      = regexp.MustCompile(`^(?:nano|xrb)_[13][13-9a-km-uw-z]{59}$`) // underscore: cryptoAddr cannot match it
 	lnAddress     = regexp.MustCompile(`^[A-Za-z0-9._-]+@[A-Za-z0-9-]+(\.[A-Za-z0-9-]+)+$`)
 	emailRe       = regexp.MustCompile(`^[^\s@<>"']+@[^\s@<>"']+\.[^\s@<>"']+$`)
 	phoneRe       = regexp.MustCompile(`^\+?[0-9 ()./-]{5,24}$`)
@@ -175,6 +176,7 @@ var services = []Service{
 	copyOnly("monero", "Monero", "crypto", "4...", "monero:", cryptoAddr),
 	copyOnly("litecoin", "Litecoin", "crypto", "ltc1...", "litecoin:", cryptoAddr),
 	copyOnly("dogecoin", "Dogecoin", "crypto", "D...", "dogecoin:", cryptoAddr),
+	copyOnly("nano", "Nano", "crypto", "nano_...", "nano:", nanoAddr),
 	copyOnly("usdc", "USDC", "crypto", "address (say which chain in the label)", "", cryptoAddr),
 
 	// Contact & messaging

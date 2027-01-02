@@ -10,7 +10,7 @@ Kork (code name `zelda`) is a self-serve themed link-page service by SUBCULT. Pe
 
 | Block | Examples |
 |---|---|
-| Service | 92 entries: Instagram, TikTok, X, Bluesky, Mastodon, YouTube, Twitch, Spotify, Bandcamp, Patreon, Substack, Etsy, Cash App, PayPal, Venmo, Ko-fi, Buy Me a Coffee, Stripe links, Zelle, Bitcoin, Lightning, Ethereum, Monero, WhatsApp, Telegram, Signal, Discord, Calendly, GitHub, LinkedIn… |
+| Service | 93 entries: Instagram, TikTok, X, Bluesky, Mastodon, YouTube, Twitch, Spotify, Bandcamp, Patreon, Substack, Etsy, Cash App, PayPal, Venmo, Ko-fi, Buy Me a Coffee, Stripe links, Zelle, Bitcoin, Lightning, Ethereum, Monero, WhatsApp, Telegram, Signal, Discord, Calendly, GitHub, LinkedIn… |
 | Link | Any http(s), `mailto:`, `tel:` or `sms:` link, with optional thumbnail |
 | Embed | YouTube, Vimeo, Spotify, SoundCloud, Twitch, Apple Music |
 | QR code | Any text or URL; any link or service can also show its own QR |

@@ -21,7 +21,7 @@ const want = {
   github_sponsors: "githubsponsors", liberapay: "liberapay", revolut: "revolut", monzo: "monzo",
   strike: "strike", stripe: "stripe", wise: "wise", zelle: "zelle", apple_cash: "applepay",
   bitcoin: "bitcoin", lightning: "lightning", ethereum: "ethereum", solana: "solana",
-  monero: "monero", litecoin: "litecoin", dogecoin: "dogecoin", usdc: "usdc",
+  monero: "monero", litecoin: "litecoin", dogecoin: "dogecoin", nano: "nano", usdc: "usdc",
   whatsapp: "whatsapp", telegram: "telegram", signal: "signal", discord_invite: "discord",
   discord: "discord", matrix: "matrix", calendly: "calendly", calcom: "caldotcom",
   linkedin: "linkedin", github: "github", gitlab: "gitlab", codeberg: "codeberg", steam: "steam",
