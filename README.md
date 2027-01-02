@@ -15,7 +15,7 @@ decorative QR glyph; it is not a real person's page or a scannable code.
 
 ## Features
 
-- **92 services** with brand icons and handle checks: social profiles, music,
+- **93 services** with brand icons and handle checks: social profiles, music,
   video, shops, payments, crypto and contact accounts. Handles become the right
   URL for each service, and copy-only services such as Zelle or a wallet address
   become copy buttons with a QR code.

@@ -55,6 +55,10 @@ func TestResolveRejects(t *testing.T) {
 		{"website", "https://user:pass@example.com"},
 		{"email", "not-an-email"},
 		{"bitcoin", "short"},
+		{"nano", "nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr"},  // one character short
+		{"nano", "nano_2t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3"}, // account part starts with 1 or 3
+		{"nano", "nano_3l6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3"}, // "l" is not in Nano's alphabet
+		{"nano", "bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh"},
 		{"mastodon", "alice"},
 		{"instagram", ""},
 	}
@@ -74,6 +78,28 @@ func TestCopyOnlyQRPayload(t *testing.T) {
 	}
 	if r.URL != "" || r.QRPayload != "bitcoin:bc1qxy2kgdygjrsqtzq2n0yrf2493p83kkfjhx0wlh" {
 		t.Fatalf("unexpected %+v", r)
+	}
+}
+
+func TestNanoQRPayload(t *testing.T) {
+	const addr = "nano_3t6k35gi95xu6tergt6p69ck76ogmitsa8mnijtpxm9fkcm736xtoncuohr3"
+	svc, ok := LookupService("nano")
+	if !ok {
+		t.Fatal("missing service nano")
+	}
+	for _, in := range []string{addr, "xrb_" + strings.TrimPrefix(addr, "nano_")} {
+		r, err := svc.Resolve(in)
+		if err != nil {
+			t.Fatalf("%q: %v", in, err)
+		}
+		if r.URL != "" || r.QRPayload != "nano:"+in {
+			t.Fatalf("%q: unexpected %+v", in, r)
+		}
+	}
+	// The generic crypto check has no underscore, so a Nano address belongs to this service only.
+	btc, _ := LookupService("bitcoin")
+	if _, err := btc.Resolve(addr); err == nil {
+		t.Fatal("bitcoin accepted a Nano address")
 	}
 }
 
